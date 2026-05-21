@@ -1,0 +1,340 @@
+/* ===========================================
+   游戏卡片完整样式 (标签沉底修正版)
+   =========================================== */
+
+/* 1. 游戏卡片容器 */
+.game-gallery {
+    display: grid;
+	align-items: flex-start;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 5px;
+    margin-top: 0;
+}
+
+/* 月份分组框 */
+.game-month-group {
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    padding: 15px 10px 10px;
+    margin: 20px 0 10px;
+}
+
+.game-month-label {
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0 8px;
+    margin-left: 12px;
+}
+
+/* 2. 单个卡片主体 */
+.game-card {
+    position: relative;
+    background-color: var(--background-secondary);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 0px solid var(--background-modifier-border);
+    text-decoration: none !important;
+    color: var(--text-normal) !important;
+	margin: 15px 10px;
+
+    /* --- 布局核心：Flex 容器 --- */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    transform-origin: center center;
+	
+}
+
+/* 悬停/点击时的放大效果 */
+.game-card:hover {
+    transform: scale(1.05);
+	/* margin: 15px 12px; */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+/* 图片区域 */
+.game-card-cover {
+    height: 150px;
+    width: 100%;
+	overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    flex-shrink: 0;
+    transition: inherit;
+    transform-origin: 50% 0%;
+}
+
+.game-card-cover::before {
+    content: "";
+    position: absolute;
+    
+    /* 铺满父容器（也就是铺满框） */
+    top: 0; left: 0; right: 0; bottom: 0;
+    
+    /* 核心魔法：继承父级(html里写的)那个 background-image */
+    background-image: inherit; 
+    background-size: cover;
+    background-position: center;
+    transform-origin: 50% 50%;
+	
+    
+    /* 初始状态：放大 1.2 倍 (Zoom In) */
+    /* 也就是你说的 200*200 的效果，此时超出框的部分被父级切掉了 */
+    transform: scale(1.15); 
+    
+    /* 动画设置 */
+    transition: inherit;
+	
+    /* 确保层级正确 */
+    z-index: 1; 
+}
+
+.game-card:hover .game-card-cover::before {
+    transform: scale(1.0);
+}
+
+/* 背景压暗遮罩 */
+.game-card-cover::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2;
+    transition: inherit;
+}
+
+/* 前景竖图 */
+.game-card-portrait {
+    position: absolute;
+    z-index: 3;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 80%;
+    /*aspect-ratio: 9 / 16;
+    */object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: inherit;
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    -ms-border-radius: 6px;
+    -o-border-radius: 6px;
+}
+
+/* 封面右侧信息区 */
+.game-cover-info {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-size: 0.9em;
+    position: absolute;
+    z-index: 3;
+    left: 150px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 45%;
+    -webkit-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    -moz-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    -ms-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    -o-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.game-cover-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.game-cover-info-label {
+    font-size: 0.65em;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.game-cover-info-value {
+    font-size: 0.8em;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-card:hover .game-card-cover {
+    height: 120px;
+}
+
+.game-card:hover .game-card-portrait {
+    left: 100px;
+}
+.game-card:hover .game-score-badge {
+    top: 140px;
+
+}
+.game-card:hover .game-cover-info {
+    font-size: 0.8em;
+    left: 100px;
+    opacity: 0;
+}
+
+.game-card:hover .game-comment {
+	min-height: 140px;
+	max-height: 190px;
+ 
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+	
+}
+/* 排名/评分角标 (左上角) */
+.game-rank {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    backdrop-filter: blur(4px);
+    z-index: 2;
+    display: none;
+	
+}
+
+/* 评分 (右下角悬浮) */
+.game-score-badge {
+    position: absolute;
+    top: 168px;
+    right: 10px;
+    background: var(--text-accent);
+    color: var(--text-on-accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1.2em;
+	transition: inherit;
+}
+
+/* 3. 内容区域 */
+.game-card-content {
+    padding: 15px;
+    
+    /* --- 布局核心：占据卡片中间所有剩余高度 --- */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; 
+}
+
+.game-title-cn {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.game-title-en {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+	margin-left: 2px;
+}
+
+.game-stars {
+	display: none;
+    color: #f5a623;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+
+/* 4. 评论区 */
+.game-comment {
+    font-size: 0.7em;
+    color: var(--text-faint);
+    margin-bottom: 15px;
+    line-height: 20px;
+    word-wrap: break-word;
+	min-height: 60px;
+	max-height: 140px;
+    /* --- 滚动核心逻辑 --- */        
+    padding-right: 2px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    /* -webkit-line-clamp: 4; */
+    overflow: hidden;
+    text-overflow: ellipsis;  
+	-webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);	
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* 鼠标悬停在卡片上时，允许评论区滚动 
+.game-card:hover .game-comment {
+    overflow-y: auto;      
+}
+*/
+/* --- 滚动条美化 --- */
+.game-comment::-webkit-scrollbar {
+    width: 4px; 
+}
+.game-comment::-webkit-scrollbar-thumb {
+    background-color: var(--text-muted);
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.game-card:hover .game-comment::-webkit-scrollbar-thumb {
+    opacity: 0.5;
+}
+.game-comment::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* 5. 标签区域 (关键修改：这里使用 auto 将自己推到底部) */
+.game-tags {
+    /* --- 布局核心：自动填充上方空间，从而实现沉底 --- */
+    margin-top: auto; 
+    
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 0px 10px 10px 2px;
+}
+
+.game-tag {
+    background: var(--background-primary);
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.75em;
+    color: var(--text-accent);
+}
+
+/* 6. 底部元数据栏 (关键修改：取消自动推底) */
+.game-meta-row {
+	display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: space-between;
+    border-top: 1px solid var(--background-modifier-border);
+    padding-top: 10px;
+    font-size: 0.6em;
+    color: var(--text-muted);
+    margin-top: 0; 
+}
+.icon {
+    /* transform: translateY(3px);  */
+	margin-right: 2px;
+}
+
+.game-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}

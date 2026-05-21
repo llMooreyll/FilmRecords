@@ -1,0 +1,7 @@
+{
+    "tmdb_api_key": "你的Key",
+    "vault_path": "你的obsidian库路径",
+    "movie_data_dir": "观影记录/文本数据",
+    "image_dir": "观影记录/封面数据",
+    "image_base_url": "https://image.tmdb.org/t/p/"
+}
